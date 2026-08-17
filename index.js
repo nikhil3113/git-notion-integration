@@ -199,8 +199,12 @@ app.post("/github-to-sheets", async (req, res) => {
             return false;
           }
 
-          if (branchName === "main" || branchName==="develop") {
-            console.log("Exiting cause it is main branch");
+          if (
+            branchName === "main" ||
+            branchName === "develop" ||
+            branchName.startsWith("refs/tags/")
+          ) {
+            console.log("Exiting cause it is main branch", branchName);
             return false;
           }
 
