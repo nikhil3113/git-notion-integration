@@ -212,20 +212,25 @@ app.post("/github-to-sheets", async (req, res) => {
           return true;
         })
         .map((commit) => {
+          const message = commit.message.replace(
+            "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+            "",
+          );
+
           // Determine type based on commit message content
           let type = "Frontend"; // Default
-          if (commit.message.toLowerCase().includes("backend")) {
+          if (message.toLowerCase().includes("backend")) {
             type = "Backend";
-          } else if (commit.message.toLowerCase().includes("database")) {
+          } else if (message.toLowerCase().includes("database")) {
             type = "Database";
-          } else if (commit.message.toLowerCase().includes("documentation")) {
+          } else if (message.toLowerCase().includes("documentation")) {
             type = "Documentation";
-          } else if (commit.message.toLowerCase().includes("api")) {
+          } else if (message.toLowerCase().includes("api")) {
             type = "API";
           }
 
           return [
-            commit.message,
+            message,
             type,
             `Commit by ${commit.author.name}`,
             new Date(commit.timestamp).toISOString().split("T")[0],
